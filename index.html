@@ -126,14 +126,21 @@ input[type=date].no{color:#6b7781}
 .note textarea:focus{outline:0}.note:focus-within{box-shadow:inset 0 0 0 1.5px var(--acc)}
 .want{grid-column:1/-1;margin-top:6px}
 .want .h{padding-left:4px}
-.wants{margin-top:11px;padding:4px 24px 5px;border-radius:14px;background:#fff}
-.wants li{border-bottom:1px solid #e6ecf0}
-.wants button{display:grid;grid-template-columns:215px minmax(0,1fr) 16px;gap:20px;align-items:center;width:100%;height:50px;text-align:left}
-.wants b{justify-self:start;max-width:100%;font-size:16.5px;font-weight:650;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:3px;background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 4px no-repeat;transition:background-size .2s}
-.wants span{font-size:15px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wants i{font-style:normal;color:#7b8b98;opacity:0;transform:translateX(-5px);transition:.2s}
-.wants button:hover b,.wants button:focus-visible b{background-size:100% 4px}.wants button:hover i,.wants button:focus-visible i{opacity:1;transform:none}
-.wants form input{width:100%;height:50px;padding:0;border:0;background:none;font-size:16px;font-weight:550}.wants form input::placeholder{font-weight:450}.wants form input:focus{outline:0}
+.want-top{display:flex;align-items:center;height:34px}.want-top .h{margin-right:auto}
+.want-top .mv:disabled{opacity:.28;background:none;cursor:default}
+.want-top.fit .mv{display:none}
+.strip{display:flex;gap:14px;margin:7px calc(var(--pad)*-1) 0;padding:3px var(--pad) 12px;overflow-x:auto;scroll-padding:0 var(--pad);scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip>button{flex:0 0 152px;min-width:0;scroll-snap-align:start;text-align:left}
+.sq{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#c9dfed,#8dbbd9);transition:transform .18s,box-shadow .18s}
+.strip>button:nth-child(3n) .sq{background:linear-gradient(135deg,#dfe8ee,#a9c0d0)}.strip>button:nth-child(3n+1) .sq{background:linear-gradient(135deg,#b9d3e6,#6ba3c9)}
+.strip>button:hover .sq{transform:translateY(-3px);box-shadow:0 10px 20px -8px rgba(50,80,105,.45)}
+.sq img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.sq svg{position:absolute;left:50%;bottom:-1px;width:74%;transform:translateX(-50%);fill:rgba(255,255,255,.84)}
+.sq:not(:has(img))::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.4) 1.9px,transparent 2.4px) 0 0/13px 13px}
+.strip b{display:block;margin-top:9px;font-size:15.5px;font-weight:600;letter-spacing:-.025em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip .plus .sq{display:grid;place-items:center;background:none!important;border:1.5px dashed var(--tab3);font-size:32px;font-weight:300;color:#6b7b88}.strip .plus .sq::before{display:none}.strip .plus b{color:var(--sub);font-weight:550}
+.strip .plus:hover .sq{border-color:var(--deep);color:var(--deep);box-shadow:none}
 
 /* 캐릭터 */
 .top{height:46px;border:0;padding:0 var(--pad);font-weight:500}
@@ -217,7 +224,8 @@ dialog div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 @keyframes bit{to{transform:translate(var(--x),var(--y)) rotate(var(--a)) scale(.3);opacity:0}}
 
 #sheet{width:min(480px,calc(100vw - 32px))}
-#sheet input{width:calc(100% + 20px);height:44px;margin:-4px -10px 8px;padding:0 10px;border:1px solid transparent;border-radius:10px;background:none;font-size:21px;font-weight:700;letter-spacing:-.03em}
+#sheet header{display:flex;align-items:center;gap:14px;margin-bottom:16px}#sheet .sq{flex:none;width:112px}#sheet .sq em{position:absolute;left:0;right:0;bottom:8px;margin:auto;width:max-content;padding:0 10px;height:25px;line-height:25px;border-radius:999px;background:rgba(255,255,255,.94);font-size:13px;font-style:normal;font-weight:600}
+#sheet input{flex:1;min-width:0;height:46px;padding:0 10px;border:1px solid transparent;border-radius:10px;background:none;font-size:21px;font-weight:700;letter-spacing:-.03em}
 #sheet input:hover{border-color:var(--line)}#sheet input:focus{border-color:var(--deep);outline:0;background:#fff}
 #sheet textarea{display:block;width:100%;height:190px;padding:12px 15px;border:0;border-radius:12px;background:var(--paper);resize:vertical;font-size:15px;line-height:1.65}#sheet textarea:focus{outline:2px solid var(--acc)}
 #sheet div{margin-top:16px;align-items:center}#sheet .danger{margin-right:auto}
@@ -229,7 +237,6 @@ dialog div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
   .side{border:0}.names{overflow:visible}.view{overflow:visible;border-top:1px solid var(--line)}
   .home,.char{grid-template-columns:minmax(0,1fr)}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .wants{padding-inline:16px}.wants button{grid-template-columns:minmax(0,1fr);gap:0;height:auto;min-height:50px;padding:9px 0}.wants i{display:none}
   .tab{width:112px}.pg header{flex-wrap:wrap}.pg .tags{margin-left:0}.pr{grid-template-columns:minmax(0,1fr) auto 28px}.pr .pt{grid-column:1/-1;grid-row:2}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
@@ -302,7 +309,7 @@ function clean(o){
   const old=o.v!==2,id=x=>str(x&&x.id,20).replace(/\W/g,'')||uid();
   const pr=l=>arr(l).map(p=>({id:id(p),l:str(p&&p.l,40),t:str(p&&p.t,20000)}));
   const r={v:2,common:pr(o.common),note:str(o.note,20000),
-    wish:arr(o.wish).map(w=>({id:id(w),t:str(w&&w.t,120),m:str(w&&w.m,5000)})),
+    wish:arr(o.wish).map(w=>({id:id(w),t:str(w&&w.t,120),m:str(w&&w.m,5000),img:/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test((w&&w.img)||'')?w.img:''})),
     chars:o.chars.map(c=>({id:id(c),name:str(c.name,120)||'이름 없음',date:valid(c.date)?c.date:'',status:STATUS.includes(c.status)?c.status:'예정',img:/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(c.img||'')?c.img:'',fx:/^\d{1,3}%$/.test(c.fx||'')?c.fx:'',memo:str(c.memo,8000),
       tasks:arr(c.tasks).map(t=>({id:id(t),t:str(t&&t.t,200),done:!!(t&&t.done),sub:old?arr(t&&t.sub).map(x=>str(x&&x.t,300)):[]})),prompts:pr(c.prompts)}))};
   for(const c of r.chars){if(old)shrink(c);c.tasks.forEach(t=>delete t.sub)}
@@ -387,9 +394,27 @@ function hint(){
   const r=read(v),c=same(r.name),day=r.date?`<b>${r.date.replace(/-/g,'.')} (${wd(num(r.date))})</b>`:'';
   el.innerHTML=!r.name?day+' 앞에 이름을 적어 주세요.':c?(r.date?`${h(c.name)} 출시일을 ${day}로 바꿔요.`:`${h(c.name)}, 이미 있어요. 날짜를 적으면 출시일이 바뀌어요.`):`<b>${h(r.name)}</b> ${r.date?'출시일 '+day:'출시일 미정으로 적어요.'}`;
 }
+const MAN='<svg viewBox="0 0 100 92" aria-hidden="true"><circle cx="50" cy="30" r="22"/><path d="M6 92C8 66 26 57 50 57s42 9 44 35z"/></svg>';
+const wpic=w=>w.img?`<img src="${w.img}" alt="">`:MAN;
 function drawWish(){
-  $('#want').innerHTML=`<h2 class="h">만들고 싶은 캐릭터<span class="num">${S.wish.length||''}</span></h2><div class="wants"><ul>${S.wish.map(w=>`<li><button type="button" data-act="wish" data-w="${w.id}"><b>${h(w.t||'이름 없음')}</b><span>${h(w.m.replace(/\s*\n+\s*/g,' · '))}</span><i aria-hidden="true">→</i></button></li>`).join('')}</ul><form id="wishadd"><input id="wishline" autocomplete="off" maxlength="120" placeholder="+ 여기에 바로 적기" aria-label="만들고 싶은 캐릭터 적기"></form></div>`;
+  const old=$('#strip'),x=old?old.scrollLeft:0;
+  $('#want').innerHTML=`<div class="want-top"><h2 class="h">만들고 싶은 캐릭터<span class="num">${S.wish.length||''}</span></h2><button type="button" class="mv" data-act="slide" data-d="-1" aria-label="왼쪽으로 넘기기"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button><button type="button" class="mv" data-act="slide" data-d="1" aria-label="오른쪽으로 넘기기"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button></div>
+  <div class="strip" id="strip"><button type="button" class="plus" data-act="wishnew"><span class="sq">+</span><b>새로 적기</b></button>${S.wish.map(w=>`<button type="button" data-act="wish" data-w="${w.id}" title="${h(w.t)}"><span class="sq">${wpic(w)}</span><b>${h(w.t||'이름 없음')}</b></button>`).join('')}</div>`;
+  const el=$('#strip');el.scrollLeft=x;
+  el.addEventListener('scroll',edges,{passive:true});
+  el.addEventListener('wheel',e=>{   /* 휠을 굴려도 옆으로, 끝에서는 화면이 그대로 내려가게 */
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.ctrlKey)return;
+    const d=e.deltaY*(e.deltaMode===1?30:1),max=el.scrollWidth-el.clientWidth;
+    if(max<2||(d<0&&el.scrollLeft<1)||(d>0&&el.scrollLeft>max-1))return;
+    e.preventDefault();el.scrollLeft+=d;
+  },{passive:false});
+  edges();
 }
+function edges(){
+  const el=$('#strip');if(!el)return;const max=el.scrollWidth-el.clientWidth,[a,b]=document.querySelectorAll('.want-top .mv');
+  $('.want-top').classList.toggle('fit',max<2);a.disabled=el.scrollLeft<2;b.disabled=el.scrollLeft>max-2;
+}
+addEventListener('resize',edges);
 function drawHome(){
   $('#view').innerHTML=`<div class="home"><section class="card cal" id="cal" aria-label="출시 달력"></section><div class="right"><section class="card write" aria-label="출시 예정"><form id="add"><input type="text" id="line" autocomplete="off" maxlength="120" placeholder="캐릭터 이름 2월 14일" aria-label="캐릭터 이름과 출시일"><button class="btn">적기</button></form><p class="hint" id="hint" aria-live="polite"></p><div class="rows" id="rows"></div></section><section class="card note"><h2 class="h">메모</h2><textarea id="note" maxlength="20000" placeholder="떠오른 설정, 대사, 나중에 할 것" aria-label="메모">${h(S.note)}</textarea></section></div><section class="want" id="want" aria-label="만들고 싶은 캐릭터"></section></div>`;
   drawCal();drawRows();drawWish();hint();
@@ -456,9 +481,9 @@ function pop(x,y){
 /* 만들고 싶은 캐릭터 창 */
 function sheet(w){
   const d=$('#sheet');d.dataset.w=w.id;
-  d.innerHTML=`<input value="${h(w.t)}" maxlength="120" placeholder="이름이나 콘셉트" data-in="wt" aria-label="이름이나 콘셉트"><textarea maxlength="5000" placeholder="외모, 성격, 세계관, 보고 싶은 장면" data-in="wm" aria-label="설명">${h(w.m)}</textarea><div><button type="button" class="txt danger" data-act="wishdel">지우기</button><button type="button" class="btn line" data-act="wishclose">닫기</button><button type="button" class="btn" data-act="wishgo">만들기 시작</button></div>`;
+  d.innerHTML=`<header><button type="button" class="sq" id="wpic" data-act="pic" data-id="w:${w.id}" aria-label="사진 바꾸기">${wpic(w)}<em>${w.img?'바꾸기':'사진 넣기'}</em></button><input value="${h(w.t)}" maxlength="120" placeholder="이름이나 콘셉트" data-in="wt" aria-label="이름이나 콘셉트"></header><textarea maxlength="5000" placeholder="외모, 성격, 세계관, 보고 싶은 장면" data-in="wm" aria-label="설명">${h(w.m)}</textarea><div><button type="button" class="txt danger" data-act="wishdel">지우기</button><button type="button" class="btn line" data-act="wishclose">닫기</button><button type="button" class="btn" data-act="wishgo">만들기 시작</button></div>`;
   d.onclick=e=>{if(e.target===d)d.close()};
-  d.onclose=()=>{const x=S.wish.find(x=>x.id===d.dataset.w);if(x&&!x.t.trim()&&!x.m.trim()){S.wish=S.wish.filter(y=>y!==x);save()}if($('#want'))drawWish()};
+  d.onclose=()=>{const x=S.wish.find(x=>x.id===d.dataset.w);if(x&&!x.t.trim()&&!x.m.trim()&&!x.img){S.wish=S.wish.filter(y=>y!==x);save()}if($('#want'))drawWish()};
   d.showModal();if(!w.t)$('input',d).focus();else d.focus();
 }
 const wishNow=()=>S.wish.find(w=>w.id===$('#sheet').dataset.w);
@@ -488,13 +513,15 @@ const ACT={
   deltask(b){snap();const c=get(V.id),id=b.closest('[data-t]').dataset.t;c.tasks=c.tasks.filter(t=>t.id!==id);save();$('#work').innerHTML=work(c);drawSide();toast('항목을 지웠어요.',true)},
   putbase(){const c=get(V.id);c.tasks=newTasks();save();draw()},
   wish(b){sheet(S.wish.find(w=>w.id===b.dataset.w))},
+  wishnew(){const w={id:uid(),t:'',m:'',img:''};S.wish.unshift(w);$('#strip').scrollLeft=0;sheet(w)},
+  slide(b){const el=$('#strip');el.scrollBy({left:+b.dataset.d*Math.max(166,Math.floor(el.clientWidth/166)*166-166),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
   wishclose(){$('#sheet').close()},
   wishdel(){const w=wishNow();snap();S.wish=S.wish.filter(x=>x!==w);save();$('#sheet').close();toast('지웠어요.',true)},
   wishgo(){
     const w=wishNow(),t=w.t.trim();
     if(!t){$('#sheet input').focus();return}
     if(same(t)){$('#sheet').close();toast(`${t}, 이미 있는 이름이에요. 이름을 바꿔서 시작해 주세요.`);return}
-    snap();S.wish=S.wish.filter(x=>x!==w);const c={id:uid(),name:t,date:'',status:'예정',img:'',fx:'',memo:w.m,tasks:newTasks(),prompts:[]};S.chars.push(c);
+    snap();S.wish=S.wish.filter(x=>x!==w);const c={id:uid(),name:t,date:'',status:'예정',img:w.img||'',fx:'',memo:w.m,tasks:newTasks(),prompts:[]};S.chars.push(c);
     save();$('#sheet').close();go('char',c.id);toast(`${t}, 만드는 중으로 옮겼어요.`,true);
   },
   toprompt(){go('prompt',V.id)},
@@ -542,7 +569,6 @@ document.addEventListener('focusout',e=>{
   if(e.target.dataset&&e.target.dataset.in==='name'&&get(V.id))e.target.value=get(V.id).name;
 });
 document.addEventListener('submit',e=>{
-  if(e.target.id==='wishadd'){e.preventDefault();const t=$('#wishline').value.trim();if(t){S.wish.push({id:uid(),t,m:''});save();drawWish()}$('#wishline').focus();return}
   if(e.target.id!=='add')return;e.preventDefault();
   const r=read($('#line').value);if(!r.name){$('#line').focus();hint();return}
   let c=same(r.name);snap();
@@ -559,19 +585,19 @@ document.addEventListener('keydown',e=>{
 
 /* ── 사진 ── */
 async function setPic(id,f){
-  const c=get(id);if(!c||!f||!/^image\//.test(f.type))return;
+  const wish=id.startsWith('w:'),c=wish?S.wish.find(w=>'w:'+w.id===id):get(id),big=wish?700:1200;if(!c||!f||!/^image\//.test(f.type))return;
   try{
     const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();
-    const k=Math.min(1,1200/im.naturalWidth,1200/im.naturalHeight),v=document.createElement('canvas');v.width=im.naturalWidth*k;v.height=im.naturalHeight*k;
+    const k=Math.min(1,big/im.naturalWidth,big/im.naturalHeight),v=document.createElement('canvas');v.width=im.naturalWidth*k;v.height=im.naturalHeight*k;
     const x=v.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,v.width,v.height);x.drawImage(im,0,0,v.width,v.height);URL.revokeObjectURL(u);
     const old=c.img,fx=c.fx;c.img=v.toDataURL('image/jpeg',.8);c.fx='';
     if(!save()){c.img=old;c.fx=fx;save();toast('저장 공간이 꽉 차서 사진을 넣지 못했어요.')}
-    draw();
+    if(wish){const p=$('#wpic');if(p)p.innerHTML=wpic(c)+`<em>${c.img?'바꾸기':'사진 넣기'}</em>`;if($('#want'))drawWish()}else draw();
   }catch(e){toast('이 사진은 열 수 없어요. JPG나 PNG로 넣어 주세요.')}
 }
 $('#file').addEventListener('change',e=>{setPic(picFor,e.target.files[0]);e.target.value=''});
 document.addEventListener('dragover',e=>{e.preventDefault();const p=$('.photo');if(p)p.classList.toggle('over',p.contains(e.target))});
-document.addEventListener('drop',e=>{e.preventDefault();const p=$('.photo');if(p){p.classList.remove('over');if(p.contains(e.target))setPic(V.id,e.dataTransfer.files[0])}});
+document.addEventListener('drop',e=>{e.preventDefault();if($('#sheet').open){setPic('w:'+$('#sheet').dataset.w,e.dataTransfer.files[0]);return}const p=$('.photo');if(p){p.classList.remove('over');if(p.contains(e.target))setPic(V.id,e.dataTransfer.files[0])}});
 $('#load').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   let o;try{o=clean(JSON.parse(await f.text()))}catch(x){}
